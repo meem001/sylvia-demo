@@ -1,0 +1,206 @@
+<!-- <div class="override-container">
+
+  
+  <div class="override-form">
+    <h3>Employee Payroll Override</h3>
+
+    <form [formGroup]="form" (ngSubmit)="saveOverride()">
+
+      <div class="form-row">
+        <label>Employee</label>
+        <select formControlName="employeeId">
+          <option value="">Select Employee</option>
+          <option *ngFor="let e of employees" [value]="e.id">
+            {{ e.employeeCode }} - {{ e.fullName }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label>Payroll Head</label>
+        <select formControlName="payrollHeadId">
+          <option value="">Select Payroll Head</option>
+          <option *ngFor="let p of payrollHeads" [value]="p.id">
+            {{ p.name }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label>Value Type</label>
+        <select formControlName="valueType">
+          <option [value]="1">Percentage of Basic</option>
+          <option [value]="0">Fixed Amount</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label>Value</label>
+        <input type="number" formControlName="value">
+      </div>
+
+      <div class="form-row checkbox">
+        <label>
+          <input type="checkbox" formControlName="isActive">
+          Active
+        </label>
+      </div>
+
+      <button type="submit" [disabled]="form.invalid">
+        Save Override
+      </button>
+
+    </form>
+  </div>
+
+  
+  <div class="override-table">
+    <h3>Existing Employee Overrides</h3>
+
+    <table *ngIf="overrides.length > 0">
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Payroll Head</th>
+          <th>Type</th>
+          <th>Value</th>
+          <th>Active</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let o of overrides">
+          <td>{{ o.employeeCode }} - {{ o.employeeName }}</td>
+          <td>{{ o.payrollHeadName }}</td>
+          <td>{{ o.valueType === 1 ? 'Percentage' : 'Fixed' }}</td>
+          <td>{{ o.value }}</td>
+          <td>{{ o.isActive ? 'Yes' : 'No' }}</td>
+          <td>
+            <button
+  type="button"
+  class="delete-btn"
+  (click)="deleteOverride(o.id)">
+  Delete
+</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p *ngIf="overrides.length === 0">
+      No overrides found.
+    </p>
+  </div>
+
+</div> -->
+
+<div class="override-page">
+
+  <!-- ========= ADD OVERRIDE FORM ========= -->
+  <div class="card">
+    <h3>Employee Payroll Override</h3>
+
+    <form [formGroup]="form" (ngSubmit)="saveOverride()">
+
+      <div class="grid">
+
+        <div>
+          <label>Employee *</label>
+          <select formControlName="employeeId">
+            <option value="">Select</option>
+            <option *ngFor="let e of employees" [value]="e.id">
+              {{ e.employeeCode }} - {{ e.fullName }}
+            </option>
+          </select>
+        </div>
+
+        <div>
+          <label>Payroll Head *</label>
+          <select formControlName="payrollHeadId">
+            <option value="">Select</option>
+            <option *ngFor="let p of payrollHeads" [value]="p.id">
+              {{ p.name }}
+            </option>
+          </select>
+        </div>
+
+        <div>
+          <label>Value Type *</label>
+          <select formControlName="valueType">
+            <option [value]="1">Percentage of Basic</option>
+            <option [value]="0">Fixed Amount</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Value *</label>
+          <input type="number" formControlName="value">
+        </div>
+
+      </div>
+
+      <div class="checkbox-row">
+        <label>
+          <input type="checkbox" formControlName="isActive">
+          Active
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="submit" [disabled]="form.invalid">
+          Save
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- ========= OVERRIDE LIST ========= -->
+  <div class="card">
+    <h3>Employee Payroll Override List</h3>
+
+    <table class="override-table" *ngIf="overrides.length > 0">
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Payroll Head</th>
+          <th>Type</th>
+          <th>Value</th>
+          <th>Status</th>
+          <th style="text-align:center">Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let o of overrides">
+          <td>{{ o.employeeCode }} - {{ o.employeeName }}</td>
+          <td>{{ o.payrollHeadName }}</td>
+          <td>{{ o.valueType === 1 ? 'Percentage' : 'Fixed' }}</td>
+          <td>{{ o.value }}</td>
+          <td>
+            <span
+              class="status-badge"
+              [class.active]="o.isActive"
+              [class.inactive]="!o.isActive">
+              {{ o.isActive ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+          <td class="action-col">
+            <button
+              class="icon-btn delete"
+              (click)="deleteOverride(o.id)">
+              🗑️
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p *ngIf="overrides.length === 0">
+      No overrides found.
+    </p>
+  </div>
+
+</div>
+

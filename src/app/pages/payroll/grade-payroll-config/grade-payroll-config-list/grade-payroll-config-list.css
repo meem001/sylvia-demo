@@ -1,0 +1,157 @@
+/* ===== Page container ===== */
+.payroll-page {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 13px;
+}
+
+/* ===== Header ===== */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.page-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #222;
+}
+
+/* ===== Add button (dashboard style) ===== */
+.add-btn {
+  background: #21b573;
+  color: #ffffff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 2px 6px rgba(79, 110, 247, 0.25);
+  transition: all 0.2s ease;
+}
+
+.add-btn:hover {
+  background: #25c97f;
+}
+
+.add-btn:active {
+  transform: scale(0.97);
+}
+
+/* ===== Table ===== */
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+/* Header */
+.data-table thead th {
+  background: #f6f7f9;
+  color: #333;
+  font-weight: 600;
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e3e3e3;
+}
+
+/* Body */
+.data-table tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eeeeee;
+  color: #333;
+}
+
+/* Hover (same as employee & result) */
+.data-table tbody tr:hover {
+  background: #fafafa;
+}
+
+/* ❌ Remove vertical borders */
+.data-table th,
+.data-table td {
+  border-left: none;
+  border-right: none;
+}
+
+/* ===== Status badge ===== */
+.status-badge {
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-badge.active {
+  background: #e6f4ea;
+  color: #1e7e34;
+}
+
+.status-badge.inactive {
+  background: #fdecea;
+  color: #c62828;
+}
+
+/* ===== Action column ===== */
+.action-col {
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Action buttons (same as employee table) */
+.icon-btn {
+  background: none;
+  border: 1px solid #d0d0d0;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  margin: 0 2px;
+}
+
+.icon-btn:hover {
+  background: #f1f1f1;
+}
+
+.icon-btn.edit {
+  color: #2f80ed;
+}
+
+.icon-btn.delete {
+  color: #d32f2f;
+}
+
+/* ===== Empty state ===== */
+.empty-state {
+  padding: 26px;
+  text-align: center;
+  color: #777;
+  font-size: 13px;
+}
+
+/* ===== Modal (keep clean) ===== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: #ffffff;
+  border-radius: 10px;
+  width: 900px;
+  max-width: 95%;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  padding: 16px;
+}

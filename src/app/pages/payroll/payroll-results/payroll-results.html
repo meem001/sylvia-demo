@@ -1,0 +1,72 @@
+<div class="payroll-results">
+
+  <h2>Payroll Results</h2>
+
+  <form [formGroup]="form" (ngSubmit)="loadResults()">
+
+    <select formControlName="month">
+      <option value="">Select Month</option>
+      <option [value]="1">January</option>
+      <option [value]="2">February</option>
+      <option [value]="3">March</option>
+      <option [value]="4">April</option>
+      <option [value]="5">May</option>
+      <option [value]="6">June</option>
+      <option [value]="7">July</option>
+      <option [value]="8">August</option>
+      <option [value]="9">September</option>
+      <option [value]="10">October</option>
+      <option [value]="11">November</option>
+      <option [value]="12">December</option>
+    </select>
+
+    <input type="number" formControlName="year" placeholder="Year">
+
+    <button type="submit" [disabled]="loading || form.invalid">
+      Load Results
+    </button>
+  </form>
+
+  <table *ngIf="results.length > 0">
+    <thead>
+      <tr>
+        <th>Employee Code</th>
+        <th>Name</th>
+        <th>Grade</th>
+        <th>Basic</th>
+
+        <!-- 🔥 Dynamic Allowance Columns -->
+        <th *ngFor="let a of allowanceColumns">
+          {{ a }}
+        </th>
+
+        <th>Total Allowance</th>
+        <th>Deduction</th>
+        <th>Net Salary</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let r of results">
+        <td>{{ r.employeeCode }}</td>
+        <td>{{ r.employeeName }}</td>
+        <td>{{ r.gradeName }}</td>
+        <td>{{ r.basicSalary | number }}</td>
+
+        <!-- 🔥 Allowance values (FIXED) -->
+        <td *ngFor="let a of allowanceColumns">
+          {{ (r.allowanceMap[a] || 0) | number }}
+        </td>
+
+        <td>{{ r.totalAllowance | number }}</td>
+        <td>{{ r.totalDeduction | number }}</td>
+        <td><strong>{{ r.netSalary | number }}</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!loading && results.length === 0">
+    No payroll results found for selected period.
+  </p>
+
+</div>

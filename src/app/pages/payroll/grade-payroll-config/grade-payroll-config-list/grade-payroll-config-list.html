@@ -1,0 +1,65 @@
+<div class="payroll-page">
+
+  <div class="page-header">
+    <h3>Grade Payroll Configuration</h3>
+    <button class="add-btn" (click)="openAdd()">+ Add</button>
+  </div>
+
+  <table
+    class="data-table"
+    *ngIf="configs.length > 0; else emptyState">
+
+    <thead>
+      <tr>
+        <th>Grade</th>
+        <th>Payroll Head</th>
+        <th>Type</th>
+        <th>Value</th>
+        <th>Status</th>
+        <th style="text-align:center">Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let c of configs">
+        <td>{{ c.gradeName }}</td>
+        <td>{{ c.payrollHeadName }}</td>
+        <td>{{ c.valueType === 1 ? 'Percentage' : 'Fixed' }}</td>
+        <td>{{ c.value }}</td>
+        <td>
+          <span
+            class="status-badge"
+            [class.active]="c.isActive"
+            [class.inactive]="!c.isActive">
+            {{ c.isActive ? 'Active' : 'Inactive' }}
+          </span>
+        </td>
+        <td class="action-col">
+          <button
+            class="icon-btn delete"
+            (click)="delete(c.id)">
+            🗑️
+          </button>
+        </td>
+      </tr>
+    </tbody>
+
+  </table>
+
+  <ng-template #emptyState>
+    <div class="empty-state">
+      No configuration found
+    </div>
+  </ng-template>
+
+</div>
+
+<!-- MODAL POPUP -->
+<div class="modal-backdrop" *ngIf="showDialog">
+  <div class="modal">
+    <app-grade-payroll-config-form
+      (saved)="onSaved()"
+      (cancel)="closeDialog()">
+    </app-grade-payroll-config-form>
+  </div>
+</div>

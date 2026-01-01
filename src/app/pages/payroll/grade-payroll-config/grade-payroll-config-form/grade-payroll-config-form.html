@@ -1,0 +1,57 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="modal-form">
+
+  <div class="modal-top">
+    <h3 class="modal-title">Add Grade Payroll Configuration</h3>
+    <button type="button" class="close-btn" (click)="cancel.emit()">✖</button>
+  </div>
+
+  <div class="form-grid">
+
+    <div class="field">
+      <label>Grade *</label>
+      <select formControlName="gradeId">
+        <option value="">Select</option>
+        <option *ngFor="let g of grades" [value]="g.id">
+          {{ g.name }}
+        </option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Payroll Head *</label>
+      <select formControlName="payrollHeadId">
+        <option value="">Select</option>
+        <option *ngFor="let p of payrollHeads" [value]="p.id">
+          {{ p.name }}
+        </option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Value Type *</label>
+      <select formControlName="valueType">
+        <option [value]="1">Percentage</option>
+        <option [value]="0">Fixed</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Value *</label>
+      <input type="number" formControlName="value">
+    </div>
+
+  </div>
+
+  <div class="checkbox-row">
+    <label>
+      <input type="checkbox" formControlName="isActive">
+      Is Active
+    </label>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn-cancel" (click)="cancel.emit()">Cancel</button>
+    <button type="submit" class="btn-save" [disabled]="form.invalid">Save</button>
+  </div>
+
+</form>

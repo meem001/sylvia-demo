@@ -1,0 +1,167 @@
+.app-container {
+  display: flex;
+  height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 260px;
+  background: #ffffff;
+  border-right: 1px solid #eee;
+  padding: 20px 0;
+}
+
+/* Logo */
+.sidebar-logo {
+  padding: 0 20px 20px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #8b1d3f;
+  border-bottom: 1px solid #eee;
+}
+
+.logo-text {
+  letter-spacing: 1px;
+}
+
+/* Menu */
+.menu {
+  list-style: none;
+  padding: 10px 0;
+  margin: 0;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  cursor: pointer;
+  color: #444;
+  transition: background 0.2s;
+}
+
+.menu-item:hover {
+  background: #f5f7ff;
+}
+
+.menu-item.active {
+  background: #eef1ff;
+  color: #4f6ef7;
+  font-weight: 600;
+}
+
+.icon {
+  width: 24px;
+  margin-right: 12px;
+  font-size: 16px;
+}
+
+.text {
+  flex: 1;
+}
+
+.arrow {
+  font-size: 12px;
+  transition: transform 0.2s;
+}
+
+.arrow.open {
+  transform: rotate(180deg);
+}
+
+/* Submenu */
+.submenu {
+  list-style: none;
+  padding-left: 50px;
+  margin: 5px 0 10px;
+}
+
+.submenu li {
+  padding: 8px 0;
+  font-size: 14px;
+  color: #666;
+  cursor: pointer;
+}
+
+.submenu li:hover {
+  color: #4f6ef7;
+}
+
+.submenu-title {
+  font-size: 12px;
+  color: #999;
+  margin-top: 10px;
+  cursor: default;
+}
+
+/* Content */
+.content {
+  flex: 1;
+  background: #f7f8fc;
+  padding: 20px;
+}
+
+
+.sylviaLogo{
+    height: 60px;
+    
+}
+/* TOP BAR */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  background: #ffffff;
+  padding: 15px 20px;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.topbar .left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.menu-icon {
+  width: 22px;
+  cursor: pointer;
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.page-title img {
+  width: 16px;
+}
+
+.search-box {
+  position: relative;
+}
+
+.search-box input {
+  padding: 10px 40px 10px 15px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+.search-box img {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 18px;
+  transform: translateY(-50%);
+}
+
+.topbar .right img {
+  width: 22px;
+  margin-left: 15px;
+  cursor: pointer;
+}
+

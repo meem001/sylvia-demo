@@ -1,0 +1,78 @@
+.payroll-results {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+/* ===== Form ===== */
+form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+select,
+input {
+  padding: 7px 10px;
+  border: 1px solid #dcdcdc;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+button {
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid #cfcfcf;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+/* ===== Table ===== */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+/* Header */
+thead th {
+  background: #f6f7f9;
+  color: #333;
+  font-weight: 600;
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e3e3e3;
+}
+
+/* Body */
+tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eeeeee;
+  color: #333;
+}
+
+/* Hover like sample */
+tbody tr:hover {
+  background: #fafafa;
+}
+
+/* Remove vertical borders completely */
+th,
+td {
+  border-left: none;
+  border-right: none;
+}
+
+/* Net salary highlight */
+td strong {
+  font-weight: 600;
+  color: #000;
+}
+
+/* ===== Responsive feel ===== */
+@media (max-width: 1200px) {
+  table {
+    font-size: 12px;
+  }
+}

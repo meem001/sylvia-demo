@@ -1,0 +1,30 @@
+<h2>Payroll History</h2>
+
+<table *ngIf="history.length > 0">
+  <thead>
+    <tr>
+      <th>Month</th>
+      <th>Year</th>
+      <th>Employees</th>
+      <th>Total Gross</th>
+      <th>Total Deduction</th>
+      <th>Total Net</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let h of history">
+      <td>{{ h.month }}</td>
+      <td>{{ h.year }}</td>
+      <td>{{ h.employeeCount }}</td>
+      <td>{{ h.totalGross | number }}</td>
+      <td>{{ h.totalDeduction | number }}</td>
+      <td><strong>{{ h.totalNet | number }}</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="!loading && history.length === 0">
+  No payroll history found.
+</p>
+

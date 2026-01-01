@@ -1,0 +1,54 @@
+/* Page title */
+h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #222;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  font-size: 13px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Table header */
+thead {
+  background: #f5f6fa;
+}
+
+th {
+  text-align: left;
+  padding: 10px;
+  border: 1px solid #e0e0e0;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Table body */
+td {
+  padding: 10px;
+  border: 1px solid #e0e0e0;
+  color: #444;
+}
+
+tbody tr:hover {
+  background: #fafafa;
+}
+
+/* Highlight net salary */
+td strong {
+  color: #1e7e34;
+  font-weight: 600;
+}
+
+/* Empty state */
+p {
+  margin-top: 16px;
+  font-size: 13px;
+  color: #777;
+}

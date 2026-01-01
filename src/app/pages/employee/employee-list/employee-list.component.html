@@ -1,0 +1,76 @@
+<div class="payroll-results">
+  
+<div class="employee-wrapper">
+
+   <div class="employee-header">
+      <h3>Employees</h3>
+
+      <button class="add-btn" (click)="openAdd()">
+        + Add Employee
+      </button>
+    </div>
+
+  <div class="employee-card">
+
+    <!-- TABLE -->
+    <table
+      class="employee-table"
+      *ngIf="employees.length > 0; else emptyState">
+
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Name</th>
+          <th class="right">Salary</th>
+          <th class="center">Status</th>
+          <th class="center">Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let e of employees; let i = index" [class.alt]="i % 2">
+          <td>{{ e.employeeCode }}</td>
+          <td>{{ e.fullName }}</td>
+          <td class="right">{{ e.basicSalary | number }}</td>
+          <td class="center">
+            <span class="status"
+                  [class.active]="e.status === 1"
+                  [class.inactive]="e.status === 0">
+              {{ e.status === 1 ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+          <td class="center">
+            <button class="icon-btn edit" (click)="openEdit(e)">✏️</button>
+
+            <button
+              class="icon-btn delete"
+              [disabled]="e.status === 0"
+              (click)="delete(e.id!)">
+              🗑️
+            </button>
+          </td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <!-- EMPTY / LOADING STATE -->
+    <ng-template #emptyState>
+      <div class="center" style="padding: 24px; color: #666;">
+        No employees found
+      </div>
+    </ng-template>
+
+  </div>
+
+
+<!-- <app-employee-list
+  (addEmployee)="openAddEmployee()"
+  (editEmployee)="openEditEmployee($event)">
+</app-employee-list> -->
+
+</div>
+</div>
+
+
+

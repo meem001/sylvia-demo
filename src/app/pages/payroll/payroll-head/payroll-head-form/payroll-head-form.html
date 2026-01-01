@@ -1,0 +1,47 @@
+<div class="modal-form">
+
+  <h3 class="modal-title">
+    {{ isEdit ? 'Edit Payroll Head' : 'Add Payroll Head' }}
+  </h3>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+
+    <div class="form-grid">
+
+      <div class="field">
+        <label>Code *</label>
+        <input type="text" formControlName="code">
+      </div>
+
+      <div class="field">
+        <label>Name *</label>
+        <input type="text" formControlName="name">
+      </div>
+
+      <div class="field">
+        <label>Type *</label>
+        <select formControlName="headType">
+          <option [value]="0">Allowance</option>
+          <option [value]="1">Deduction</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="checkbox-row">
+      <label class="checkbox">
+        <input type="checkbox" formControlName="isActive">
+        <span>Is Active</span>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-cancel" (click)="cancel.emit()">Cancel</button>
+      <button type="submit" class="btn-save" [disabled]="form.invalid">
+        {{ isEdit ? 'Update' : 'Add' }}
+      </button>
+    </div>
+
+  </form>
+
+</div>

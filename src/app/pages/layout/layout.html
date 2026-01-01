@@ -1,0 +1,146 @@
+
+<div class="app-container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <!-- Logo -->
+    <div class="sidebar-logo">
+<img class="sylviaLogo" src="LoginPageNew.PNG" alt="">
+    </div>
+
+
+    <ul class="menu">
+
+      <li>
+        <div class="menu-item active">
+          <span class="icon">🏠</span>
+          <span routerLink="/dashboard" routerLinkActive="active" class="text">Dashboard</span>
+        </div>
+      </li>
+
+      <li>
+        <div class="menu-item" (click)="toggle('admin')">
+          <span class="icon">⚙️</span>
+          <span class="text">Administration</span>
+          <span class="arrow" [class.open]="open.admin">▾</span>
+        </div>
+
+        <ul class="submenu" *ngIf="open.admin">
+          <li>User List</li>
+          <li>User Roles</li>
+          <li>Permissions</li>
+          <li class="submenu-title">Organization Setup</li>
+          <li>Grades</li>
+          <li>Departments</li>
+          <li>Designations</li>
+        </ul>
+      </li>
+
+      <li>
+        <div class="menu-item" (click)="toggle('employee')">
+          <span class="icon">👤</span>
+          <span class="text">Employees</span>
+          <span class="arrow" [class.open]="open.employee">▾</span>
+        </div>
+
+        <ul class="submenu" *ngIf="open.employee">
+          <li routerLink="/employee" routerLinkActive="active">Employee List</li>
+          
+          <li routerLink="/payroll/payroll-override" routerLinkActive="active">Employee Payroll Override</li>
+        </ul>
+      </li>
+
+      <li>
+        <div class="menu-item" (click)="toggle('payrollConfig')">
+          <span class="icon">💼</span>
+          <span class="text" >Payroll Config</span>
+          <span class="arrow" [class.open]="open.payrollConfig">▾</span>
+        </div>
+
+        <ul class="submenu" *ngIf="open.payrollConfig">
+          <li routerLink="/payroll-head" routerLinkActive="active">Payroll Heads</li>
+          <li routerLink="/grade-payroll-config" routerLinkActive="active">Grade-wise Config</li>
+        </ul>
+      </li>
+
+      <li>
+        <div class="menu-item" (click)="toggle('payroll')">
+          <span class="icon">🧾</span>
+          <span class="text">Payroll</span>
+          <span class="arrow" [class.open]="open.payroll">▾</span>
+        </div>
+
+        <ul class="submenu" *ngIf="open.payroll">
+          <li routerLink="/payroll/process" routerLinkActive="active">Process Payroll</li>
+          <li routerLink="/payroll/results" routerLinkActive="active">Payroll Results</li>
+          <li routerLink="/payroll/history" routerLinkActive="active">Payroll History</li>
+        </ul>
+      </li>
+
+      <li>
+        <div class="menu-item">
+          <span class="icon">📄</span>
+          <span class="text">Payslips</span>
+        </div>
+      </li>
+
+      <li>
+        <div class="menu-item">
+          <span class="icon">📊</span>
+          <span class="text">Reports</span>
+        </div>
+      </li>
+
+      <li>
+        <div class="menu-item">
+          <span class="icon">🔧</span>
+          <span class="text">Settings</span>
+        </div>
+      </li>
+
+    </ul> 
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+    
+    <!-- ✅ GLOBAL TOP NAVBAR -->
+    <div class="topbar">
+      <div class="left">
+        <img src="Menu.PNG" class="menu-icon" />
+        <div class="page-title">
+          <img src="home.png" />
+          <span>Dashboard</span>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input type="text" placeholder="Search with keywords" />
+        <img src="search.png" />
+      </div>
+
+      <div class="right">
+        <img src="globe.png" />
+        <img src="sun.png" />
+        <img src="user.png" />
+      </div>
+    </div>
+
+    <router-outlet></router-outlet>
+  </main>
+    <!-- Modal
+ <div class="modal-backdrop" *ngIf="showDialog">
+  <div class="modal">
+
+    <app-employee-form
+      [employee]="selectedEmployee"
+      (saved)="onSaved()"
+      (cancel)="closeDialog()">
+    </app-employee-form>
+
+  </div>
+</div> -->
+
+</div>
+

@@ -1,0 +1,68 @@
+<div class="payroll-page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <h3>Payroll Heads </h3>
+    <button class="add-btn" (click)="openAdd()">+ Add</button>
+  </div>
+    <!-- {{ payrollHeads | json }} -->
+  <!-- Table -->
+  <table class="data-table"  *ngIf="payrollHeads?.length">
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Status</th>
+        <th style="text-align:center">Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let h of payrollHeads">
+        <td>{{ h.code }}</td>
+        <td>{{ h.name }}</td>
+        <td>{{ h.headType === 0 ? 'Allowance' : 'Deduction' }}</td>
+        <td>
+          <span
+            class="status-badge"
+            [class.active]="h.isActive"
+            [class.inactive]="!h.isActive">
+            {{ h.isActive ? 'Active' : 'Inactive' }}
+          </span>
+        </td>
+        <td class="action-col">
+          <button class="icon-btn edit" (click)="openEdit(h)">✏️</button>
+          <button class="icon-btn delete" (click)="delete(h.id)">🗑️</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="payrollHeads.length === 0" class="empty-text">
+    No payroll heads found
+  </p>
+
+</div>
+
+<!-- ========= MODAL POPUP ========= -->
+<div class="modal-backdrop" *ngIf="showDialog">
+  <div class="modal">
+
+    <div class="modal-header">
+      <h4>
+        {{ selectedPayrollHead ? 'Edit Payroll Head' : 'Add Payroll Head' }}
+      </h4>
+      <button class="close-btn" (click)="closeDialog()">✖</button>
+    </div>
+
+    <div class="modal-body">
+      <app-payroll-head-form
+        [payrollHead]="selectedPayrollHead"
+        (saved)="onSaved()"
+        (cancel)="closeDialog()">
+      </app-payroll-head-form>
+    </div>
+
+  </div>
+</div>
